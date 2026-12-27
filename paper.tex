@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{19,70,89}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Permutation degrees of finite linear groups}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Finite linear groups}}
+\fancyhead[R]{\small\color{ink}Faithful permutation actions}
+\fancyfoot[L]{\small\color{ink}Research draft}
+\fancyfoot[R]{\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\colhead}[1]{\section*{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Minimal faithful permutation degrees of\\[4pt]
+finite linear groups and their central quotients}\\[8pt]
+{\small Working paper}
+\end{center}
+\begin{abstract}
+Let \(q\) be odd and \(n\ge4\). We compute the least degree of a faithful
+permutation representation of \(G/C\), where
+\(\SL_n(q)\le G\le\GL_n(q)\) and \(C\le Z(G)\).
+The formula separates the orbits needed to detect the centre of the
+image of \(\SL_n(q)\) from those afforded by the determinant.
+In particular we obtain the degree formulae of Borade and Takloo-Bighash
+without the very divisibility hypothesis in this range.
+We give an elementary proof of the small-index subgroup bound used
+in the calculation, by counting orbits of additive subgroups and
+their trace annihilators.
+\end{abstract}
+
+\colhead{1. Introduction}
+Consider the action of \(\GL_n(q)\) on the nonzero vectors of
+\(V=\F_q^n\). We have an embedding
+\[
+ \GL_n(q)\hookrightarrow\mathfrak S_{q^n-1}.
+\]
+How many points can we remove if we allow the action to change?
+Put \(T=\F_q^\times\), \(S=\SL_n(q)\) and
+\(N=(q^n-1)/(q-1)\). For \(A\le T\), put
+\[
+ X_A=(V\setminus\{0\})/A.
+\]
+Then \(|X_A|=N[T:A]\). A matrix fixing every element of \(X_A\)
+fixes every line. Applying it to the vectors of a basis and their
+pairwise sums, we see that it is scalar. Hence the kernel is \(AI\).
+
+Now, recall that \(\det(\lambda I)=\lambda^n\).
+If \((n,q-1)=1\), the actions on \(\mathbb P(V)\) and on \(T\)
+by multiplication via the determinant give a faithful action on their
+disjoint union. We may even replace the second action by any faithful
+action of \(T\). If \(\ell\) divides both \(n\) and \(q-1\), the
+scalar of order \(\ell\) survives in both kernels. To remove it from
+the kernel on \(X_A\) we must have
+\[
+ \ell\nmid |A|,\qquad\text{or equivalently}\qquad
+ \ell^{v_\ell(q-1)}\mid[T:A].
+\]
+Thus a scalar of order two may force a factor of sixteen in the
+degree, as happens for \(S=\SL_4(17)\).
+
+For a finite group \(K\), write \(\mu(K)\) for the least size of a
+faithful finite \(K\)-set. Put
+\[
+ L(m)=\sum_{\ell\mid m}\ell^{v_\ell(m)},\qquad L(1)=0,
+\]
+where sums and products indexed by \(\ell\) run over primes.
+Write \(q-1=ab\), where \(a\) is the largest divisor supported on
+the primes dividing \(n\). For \(D\le T\), put \(G_D=\det^{-1}(D)\).
+These are precisely the groups between \(S\) and \(\GL_n(q)\).
+
+\begin{thm}\label{main}
+Let \(q\) be an odd prime power and \(n\ge4\). Then
+\[
+ \mu(G_D)=N\max\{1,L(a)\}+L((|D|,b)).
+\]
+In particular,
+\begin{align*}
+ \mu(\SL_n(q))&=N\max\{1,L(a)\},\\
+ \mu(\GL_n(q))&=\mu(\SL_n(q))+L(b).
+\end{align*}
+\end{thm}
+
+Borade and Takloo-Bighash \cite[Theorem 2.3]{BT} treat the case
+in which \(a\mid n\), called very divisibility. Their construction
+uses stabilisers of lines with prescribed scalar action. The first
+specialisation above gives the degree in \cite[Conjecture 2.5]{BT}
+for \(n\ge4\), and the second gives \cite[Conjecture 3.6]{BT}
+for \(n\ge4\) and odd \(q\ge5\). We return to the stabilisers in
+Section 4. We use the same argument for arbitrary scalar quotients
+in Theorem~\ref{quot}.
+
+Throughout the rest of the paper we assume that \(n\ge4\) and \(q=p^f\) with \(p\) an odd prime.
+The action on nonzero vectors gives an upper bound of \(q^n-1\).
+Thus only the following range of indices enters the proof.
+
+\begin{prop}\label{small}
+If \(H<S\) and \([S:H]<q^n\), then \(H\) stabilises a line or a
+hyperplane. Let \(P\) denote the corresponding stabiliser in \(S\) and let
+\(\theta:P\to\F_q^\times\) be the character on the line or on the
+one-dimensional quotient, respectively. Then for some \(D\le\F_q^\times\),
+\[
+ H=\theta^{-1}(D),\qquad [S:H]=N[\F_q^\times:D].
+\]
+\end{prop}
+The use of transvections to study subgroups of small index goes back
+to Patton and Kantor, see \cite[Sections 1 and 3]{K}. Kantor's
+Theorem 1 gives a reducibility criterion with a symplectic alternative.
+We include a direct argument for the range needed here, including
+\(n=4,\ q=3\). Its key estimate concerns an additive group of rows
+which need not be a vector space over \(\F_q\).
+
+\colhead{2. Subgroups of small index}
+A transvection is a matrix \(I+vf\) with \(0\ne v\in V\),
+\(0\ne f\in V^*\) and \(f(v)=0\). Its centre is the line \(\langle v\rangle\).
+
+\begin{lem}\label{tiny}
+For \(t\ge3\), every action of \(\SL_t(q)\) on fewer than \(q^{t-1}\)
+points is trivial.
+\end{lem}
+\begin{proof}
+Use the subgroup \(A\) of matrices with diagonal entries one and
+arbitrary entries above the diagonal in the first row only. It has
+order \(q^{t-1}\). Its nonidentity elements are conjugate under the
+lower \(\SL_{t-1}(q)\), which is transitive on nonzero row vectors.
+If the degree is \(r\) and each nonidentity element of \(A\) fixes
+\(c\) points, the orbit count gives \(|A|\mid r-c\). Hence \(r=c\).
+The conjugates of \(A\) generate \(\SL_t(q)\) by elementary matrices.
+\end{proof}
+
+\noindent Fix \(H\) as in Proposition~\ref{small} and set \(t=n-1\).
+For each line \(L\), choose a basis starting on \(L\). Its stabiliser
+contains the subgroup
+\[
+ J_L=U_L\rtimes\SL_t(q),\qquad
+ U_L=\left\{\begin{pmatrix}1&x\\0&I_t\end{pmatrix}:x\in\F_q^{1\times t}\right\}.
+\]
+Let \(W=H\cap U_L\) in row coordinates and let \(B\) be the image of
+\(H\cap J_L\) in \(\SL_t(q)\). Then \(B\) stabilises \(W\) and
+\[
+ q^n>[S:H]\ge[J_L:H\cap J_L]
+      =[U_L:W][\SL_t(q):B]. \tag{1}
+\]
+
+\begin{lem}\label{exists}
+There is a line \(L\) with \(H\cap U_L\ne1\).
+\end{lem}
+\begin{proof}
+If \(W=0\) for a chosen \(L\), (1) gives \([\SL_t(q):B]<q\).
+Lemma~\ref{tiny} applied to the cosets gives \(B=\SL_t(q)\), and the
+projection is an isomorphism on \(H\cap J_L\).
+In blocks of sizes \(1,t-1,1\), the unique lifts of the last-column
+translations in \(\SL_t(q)\) have the form
+\[
+ h(v)=\begin{pmatrix}1&\alpha(v)&\beta(v)\\0&I_{t-1}&v\\0&0&1\end{pmatrix}.
+\]
+Commutativity gives \(\alpha(v)w=\alpha(w)v\). This pairing is
+\(\F_q\)-bilinear by symmetry and linearity in \(w\).
+Conjugating by the lift of \(\operatorname{diag}(A,1)\) gives
+\(\alpha(Av)=\alpha(v)A^{-1}\) for \(A\in\SL_{t-1}(q)\), by the
+upper middle block. Indeed the upper middle blocks of
+\(\widetilde A h(v)=h(Av)\widetilde A\) contain the same row from
+\(\widetilde A\), which cancels. Thus \(\alpha(v)v\) is constant on nonzero \(v\).
+The parallelogram identity for independent \(v,w\), applied to \(v+w,v-w\), gives \(2c=4c\)
+for that constant. Odd characteristic and polarisation give
+\(\alpha=0\). Now \(h(v)\) is a transvection for \(v\ne0\), as required.
+\end{proof}
+
+\paragraph{The trace pairing.}
+Call a line \(L\) active if \(H\cap U_L\ne1\). Fix an active line and
+retain the notation of (1). Although \(W\) is an additive subgroup,
+it need only be linear over \(\F_p\).
+
+\begin{lem}\label{trace}
+For every active \(L\), the group \(W\) contains an \(\F_q\)-hyperplane
+of \(U_L\).
+\end{lem}
+\begin{proof}
+We can suppose \(0<W<U_L\). Put \(Q=q^t\) and \(u=Q/|W|\).
+The annihilator \(D\) of \(W\) under the nondegenerate pairing
+\[
+ (x,y)\ \longmapsto\ \Tr_{\F_q/\F_p}(xy)
+ \qquad(x\text{ a row},\ y\text{ a column})
+\]
+has size \(u\). The annihilator operation is equivariant for the
+contragredient actions, so \(W,D\) have the same orbit length \(o\)
+under \(\SL_t(q)\). By (1),
+\[
+ uo<q^{t+1}.
+\]
+The translates of \(W\) cover all nonzero rows by transitivity. Hence
+\[
+ o\ge\frac{Q-1}{|W|-1}>u,\qquad
+ u<q^{(t+1)/2}\le q^{t-1}.
+\]
+If \(D\) contained two \(\F_q\)-independent columns, its translates
+would cover all ordered independent pairs. Indeed \(t\ge3\), so one can
+adjust the determinant on a third basis vector. Each translate contains
+at most \((u-1)^2\) such pairs. Consequently
+\[
+ o\ge\frac{(Q-1)(Q-q)}{(u-1)^2}>\frac{Q^2}{u^2},
+\]
+because \(1/u>q/Q\). This gives \(uo>Q^2/u>q^{t+1}\), a contradiction.
+Thus \(D\) is contained in a single \(\F_q\)-line. The ordinary
+\(\F_q\)-linear annihilator of that line lies in \(D^\perp=W\), where
+the last orthogonal complement uses the trace pairing.
+\end{proof}
+
+\paragraph{Intrinsic form.}
+For \(L=\langle v\rangle\) active, write
+\[
+ F_L=\{f\in V^*: f(v)=0,\ I+avf\in H\text{ for all }a\in\F_q\},
+ \qquad E_L=\bigcap_{f\in F_L}\ker f .
+\]
+Here \(F_L\) is the largest \(\F_q\)-subspace in the row subgroup \(W\),
+since multiplication in \(U_L\) adds the rows. By Lemma~\ref{trace},
+\(L\subseteq E_L\) and \(\dim E_L\le2\).
+Conjugation gives \(hE_L=E_{hL}\) for \(h\in H\).
+
+\paragraph{Intersecting planes.}
+\begin{proof}[Proof of Proposition~\ref{small}]
+Suppose first that \(H\) is irreducible on \(V\). Active lines exist
+by Lemma~\ref{exists}. If \(E_L=L\) for one of them, then \(U_L\le H\).
+The \(H\)-orbit of \(L\) spans \(V\), hence contains lines giving a basis.
+In that basis the corresponding \(U_{hL}\) contain all elementary
+matrices, contrary to \(H<S\).
+
+Thus every \(E_L\) is a two-dimensional vector space. We claim that
+any two meet nontrivially. Write \(L=\langle v\rangle\) and take
+another active line \(M\). If \(L\subset E_M\) this is clear.
+Otherwise let \(f\) vanish on \(E_L+M\). By double annihilation
+\(f\in F_L\), so \(I+vf\in H\) fixes \(M\) pointwise and hence
+preserves \(E_M\). Since \(v\notin E_M\), this forces \(f(E_M)=0\).
+Varying \(f\) gives \(E_M\subseteq E_L+M\), of dimension at most three.
+This proves the claim.
+
+If all planes coincide, that plane is invariant. Otherwise take
+two distinct planes \(A,B\) in this family and set \(R=A\cap B\),
+\(T=A+B\). If every plane contains \(R\), their intersection is the
+invariant line \(R\). If a plane \(C\) misses \(R\), it meets \(A,B\)
+in distinct lines, so \(C\subset T\). Every plane missing \(R\) lies
+in \(T\) by the same argument. A plane through \(R\) outside \(T\)
+would meet \(T\) only in \(R\) and hence miss \(C\). Thus their span is
+the invariant three-space \(T\), proper since \(n\ge4\). This rules
+out irreducibility.
+
+If \(H\) stabilises an \(r\)-space with \(2\le r\le n-2\), transitivity
+of \(S\) on such spaces gives
+\[
+ [S:H]\ge \genfrac{[}{]}{0pt}{}{n}{r}_q
+ =\prod_{i=0}^{r-1}\frac{q^{n-i}-1}{q^{r-i}-1}
+ >q^{r(n-r)}\ge q^n .
+\]
+Thus \(H\le P\) for a line or a hyperplane stabiliser.
+
+\label{laststep}By duality take a line. Since \([S:P]=N\), we have
+\([P:H]\le q-1\). The block subgroup \(\SL_t(q)\) acts trivially on
+\(P/H\) by Lemma~\ref{tiny}. Its normal closure in \(P\) contains
+\(U_L\), since commutators with elementary matrices give every row
+direction. Hence \(H\) contains \(U_L\rtimes\SL_t(q)=\ker\theta\).
+Surjectivity of \(\theta\) now gives the result.
+\end{proof}
+
+\colhead{3. Determinants and scalar quotients}
+Fix \(G=G_D\). A matrix commuting with all elementary matrices is
+scalar. Hence, identifying scalars with elements of \(T\), we have
+\[
+ Z=Z(G)=\{\lambda\in T:\lambda^n\in D\}.
+\]
+Fix \(C\le Z\). A faithful \(G/C\)-set is a \(G\)-set with kernel
+exactly \(C\). The set \(X_C\) is one such set. In particular a
+minimal one has size at most \(q^n-1\).
+
+\paragraph{Two kinds of orbits.}
+Write an orbit as \(G/H\), with \(C\le H\). If \(S\le H\), then
+\(H=\det^{-1}(B)\) for some \(B\le D\), and the degree is \([D:B]\).
+Otherwise put \(K=H\cap S\). Since
+\[
+ [S:K]\le [G:H]<q^n,
+\]
+Proposition~\ref{small} applies to \(K\). Suppose first that \(K\)
+stabilises a line \(M\). It contains \(U_M\) and the complementary
+block \(\SL_{n-1}(q)\). Its only proper nonzero invariant subspace
+is \(M\). Indeed a subspace containing a vector outside \(M\) contains
+\(M\) by the action of \(U_M\), and its image modulo \(M\) is then
+the whole quotient by irreducibility. Since \(K\lhd H\), \(H\)
+stabilises \(M\). The hyperplane case follows by duality.
+
+Let \(P_G\) be the resulting stabiliser in \(G\). Write \(\theta\)
+for its action on the line or on the one-dimensional quotient.
+The map
+\[
+ \pi=(\theta,\det):P_G\longrightarrow T\times D
+\]
+is onto by diagonal matrices, and \(\ker\pi\le K\) by
+Proposition~\ref{small}. Thus \(H=\pi^{-1}(B)\) for a subgroup
+\(B\le T\times D\). In particular
+\[
+ [G:H]=N[T\times D:B],\qquad
+ H\cap Z=\{\lambda\in Z:(\lambda,\lambda^n)\in B\}. \tag{2}
+\]
+The kernel on this orbit is precisely \(H\cap Z\), since the orbit
+maps onto the set of lines or hyperplanes. We call these orbits
+geometric and the first kind determinant orbits.
+
+\paragraph{Which scalars can the determinant detect?}
+For each prime \(\ell\mid q-1\), write
+\[
+ m=v_\ell(q-1),\quad r=v_\ell(n),\quad
+ e=v_\ell(|D|),\quad c=v_\ell(|C|).
+\]
+These letters are local to \(\ell\). Since \(T\) is cyclic,
+\(z=v_\ell(|Z|)=\min(m,r+e)\). Only primes with \(c<z\)
+occur in \(Z/C\). For each such prime choose \(\lambda\in Z\)
+of order \(\ell^{c+1}\). Its class generates the subgroup of order
+\(\ell\) in \(Z/C\). If \(c<r\), then \(\lambda^n=1\).
+Otherwise \(\lambda^n\) has order \(\ell^{c+1-r}\).
+This gives two disjoint sets of primes
+\[
+ I=\{\ell:c<z,\ c<r\},\qquad J=\{\ell:c<z,\ c\ge r\}.
+\]
+Put \(u_\ell=\ell^{m-c}\) on \(I\) and \(w_\ell=\ell^{e+r-c}\)
+on \(J\).
+
+\begin{thm}\label{quot}
+For \(n\ge4\), \(q\) odd and \(C\le Z(G_D)\), we have
+\[
+ \boxed{\displaystyle
+ \mu(G_D/C)=N\max\left\{1,\sum_{\ell\in I}u_\ell\right\}
+                  +\sum_{\ell\in J}w_\ell .}
+\]
+\end{thm}
+\begin{proof}
+For \(\ell\in I\) take \(X_A\) with \([T:A]=u_\ell\).
+Then \(C\le A\) and \(\lambda\notin A\), since the \(\ell\)-part
+of \(|A|\) is \(\ell^c\). If \(I\) is empty take \(\mathbb P(V)\).
+For \(\ell\in J\) take the determinant orbit \(D/B\) with
+\([D:B]=w_\ell\). The \(\ell\)-part of \(|B|\) is \(\ell^{c-r}\),
+so \(\det C\le B\) and \(\lambda^n\notin B\). The kernel of the
+union is central, contains \(C\), and modulo \(C\) misses every
+subgroup of prime order in \(Z/C\). This proves the upper bound.
+
+Conversely take a minimal faithful action of \(G/C\) and lift it
+to \(G\). At least one orbit is geometric, since \(S\not\le C\).
+Assign each prime in \(I\cup J\) to one orbit on which its chosen
+\(\lambda\) acts nontrivially. Write the size of an orbit as \(s\)
+or \(Ns\) according as it is determinant or geometric.
+
+If \(\ell\in I\), its orbit is geometric. In (2) the element
+\((\lambda,1)\) lies outside \(B\). In a cyclic group of order
+divisible by exactly \(\ell^m\) at \(\ell\), a subgroup omitting an
+element of order \(\ell^{c+1}\) has index divisible by
+\(\ell^{m-c}\). Applying this to \(B\cap(T\times1)\) gives
+\(u_\ell\mid s\), since the image of the first factor is a subgroup
+of \((T\times D)/B\).
+
+If \(\ell\in J\), the same argument in \(D\) gives \(w_\ell\mid s\)
+on a determinant orbit. On a geometric orbit, at least one of
+\((\lambda,1)\) and \((1,\lambda^n)\) lies outside \(B\).
+Consequently either \(\ell^{m-c}\mid s\) or \(w_\ell\mid s\).
+As \(N>q-1\ge w_\ell\), this alone bounds the total size of such
+an orbit, but we need to account for other primes as well.
+
+For a geometric orbit let \(U\) be the product of the \(u_\ell\)
+assigned to it, with empty product one. Then \(U\mid s\).
+If any prime in \(J\) is assigned to it, \(s\ge2U\) by coprimality.
+But
+\[
+ \sum_{\ell\in J}w_\ell\le\prod_{\ell\in J}w_\ell
+ \le |D|\le q-1<N.
+\]
+Thus \(Ns\) pays for \(NU\) and strictly more than the sum of all
+assigned \(w_\ell\) in this case. On a determinant orbit the product
+of the assigned \(w_\ell\) divides \(s\). Finally, a product of
+distinct coprime prime powers exceeds their sum if there are at least
+two factors. Summing over the orbits, with at least one geometric
+orbit even if \(I\) is empty, proves the lower bound.
+\end{proof}
+
+\begin{cor}\label{orbits}
+Every minimal action has one determinant orbit of size \(w_\ell\)
+for each \(\ell\in J\), and one geometric orbit of size \(Nu_\ell\)
+for each \(\ell\in I\). If \(I\) is empty there is instead one
+geometric orbit of size \(N\). There are no further orbits.
+\end{cor}
+\begin{proof}
+Equality excludes an assignment from \(J\) to a geometric orbit,
+two primes on the same orbit, and unused orbits other than the
+required geometric orbit when \(I\) is empty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take \(C=1\). Then \(I\) consists of the prime divisors of \(a\)
+and \(J\) of those of \((|D|,b)\). Substitution gives the result.
+\end{proof}
+
+\colhead{4. Specialisations and examples}
+Put \(d=(n,q-1)\). For \(D=1\) and \(C\le Z(S)\) of order \(h\),
+we have \(J=\varnothing\) and
+\[
+ \mu(S/C)=N\max\left\{1,
+ \sum_{\ell\mid d/h}\ell^{v_\ell((q-1)/h)}\right\}.
+\]
+In particular \(\mu(\operatorname{PSL}_n(q))=N\). Taking \(D=T\)
+and \(C=T\) gives \(\mu(\operatorname{PGL}_n(q))=N\) as well.
+
+For \(S\) itself and \(\ell\mid d\), let \(C_\ell\) be the subgroup
+of order \(\ell\) in \(Z(S)\). Fix a line stabiliser \(P\). The
+largest subgroup of \(P\) omitting \(C_\ell\) is unique. It is
+\(\theta^{-1}(A)\), where \([T:A]=\ell^{v_\ell(q-1)}\).
+Indeed a competitor of at least this order has index at most \(q-1\)
+in \(P\), so the last paragraph of the proof of
+Proposition~\ref{small} gives the assertion by cyclicity of \(T\).
+The same holds for hyperplanes. Thus Corollary~\ref{orbits} determines
+the stabilisers in a minimal \(S\)-set up to conjugacy and a choice
+of line or hyperplane for each orbit.
+
+\paragraph{A scalar seen by the determinant.}
+Take \(n=4,\ q=17\), so \(N=5220\). For \(S\), the degrees for
+\(h=1,2,4\) are respectively \(16N,8N,N\). Now take \(G=\GL_4(17)\)
+and \(C=Z(S)\). The image of \(S\) is centreless, but the scalars
+of \(G\) still give a group of order four modulo \(C\). Here
+\(m=e=4\) and \(r=c=2\), so \(2\in J\) and
+\[
+ \mu(G/C)=N+16.
+\]
+Indeed an element of order eight in \(T\) has fourth power of
+order two. To detect that fourth power in a quotient of the cyclic
+group of order sixteen one needs the whole group.
+
+\paragraph{Two geometric orbits.}
+Take \(n=6,\ q=7\). Then \(a=6,\ b=1\). For every \(D\le T\),
+\[
+ \mu(G_D)=(2+3)N=98040<117648=q^6-1.
+\]
+The actions on vectors modulo the subgroups of orders three and
+two have kernels with trivial intersection. In particular a single
+transitive action cannot attain the minimum.
+
+\colhead{5. A comparison with permutation modules}
+Let \(k=\overline{\F}_p\), where \(q\) is a power of \(p\).
+For a simple \(kG\)-module \(W\) put
+\[
+ c_G(W)=\min\{|X|: W\text{ occurs as a composition factor of }k[X]\}.
+\]
+This minimum exists since \(k[G]\) maps onto \(W\).
+For \(\ell\mid d\), the preceding calculation gives
+\[
+ \min_{W:\ C_\ell\text{ acts nontrivially on }W}c_S(W)
+ =N\ell^{v_\ell(q-1)}.
+\]
+Indeed restriction to \(C_\ell\) is exact and semisimple. Hence
+\(C_\ell\) acts nontrivially on \(X\) precisely when it acts
+nontrivially on some composition factor. A single orbit suffices,
+and Proposition~\ref{small} gives the minimum as above.
+
+Now fix the natural module \(W=k^n\) for \(G=\GL_n(q)\).
+It is simple, since the differences of elementary transvections
+and the identity give all off-diagonal matrix units.
+\begin{prop}
+For the natural module, \(c_G(W)=q^n-1\).
+\end{prop}
+\begin{proof}
+The map \(e_v\mapsto v\) on the permutation module of nonzero
+vectors is onto. Conversely identify \(V\) with \(\F_{q^n}\) and
+let \(R=\F_{q^n}^\times\) act by multiplication. Since \(p\nmid|R|\),
+restriction of a composition series to \(R\) splits. The natural
+module restricted to \(R\) contains a faithful character, as
+\[
+ k\otimes_{\F_q}\F_{q^n}\simeq\prod_{i=0}^{n-1} k
+\]
+with multiplication by \(x\) acting on the \(i\)-th factor as
+\(x^{q^i}\). Thus if \(W\) occurs in \(k[X]\), some \(R\)-orbit
+\(R/B\) affords a faithful character in its permutation module.
+Since \(R\) is abelian, \(B\) acts trivially there. Hence \(B=1\)
+and \(|X|\ge |R|\).
+\end{proof}
+In particular, in the example of \(\GL_6(7)\) above, no minimal
+faithful permutation module contains the natural module even as a
+composition factor.
+
+\paragraph{Draft status.}
+ChatGPT was used to develop the arguments, including the scalar
+quotient formula, and to write this manuscript. The proofs and
+the extent of overlap with earlier work await independent review.
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BT} N. Borade and R. Takloo-Bighash,
+\emph{Minimal faithful permutation representations for linear groups},
+\href{https://arxiv.org/pdf/2103.06346v3}{arXiv:2103.06346v3} (2023), Theorem 2.3 and Conjecture 2.5.
+\bibitem{K} W. M. Kantor,
+\href{https://darkwing.uoregon.edu/~kantor/PAPERS/smalldegreereps.pdf}{\emph{Permutation representations of the finite classical groups of small degree or rank}},
+J. Algebra \textbf{60} (1979), 158--168.
+\end{thebibliography}
+\endgroup
+\end{document}

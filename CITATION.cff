@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "Please cite the working paper by title and specify the commit consulted."
+title: "Minimal Faithful Permutation Degrees of Finite Linear Groups and Their Central Quotients"
+authors:
+  - name: "Anonymous"
+version: "0.1.0"
