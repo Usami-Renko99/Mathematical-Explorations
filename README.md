@@ -1,36 +1,23 @@
-# Minimal Faithful Permutation Degrees of Finite Linear Groups and Their Central Quotients
+# Mathematical Explorations
 
-[Read the paper](paper.pdf) · [Source](paper.tex) · [Bibliography](references.bib) · [Research notes](exploration.md) · [Verification](verification.md)
+Independent mathematical research with AI assistance. Each project pairs a manuscript with a record of the choices that led to it, including conjectures that failed.
 
-**Working paper · v0.1.0 · Unrefereed**
+## 001 · Finite group theory
 
-Let $q$ be an odd prime power and $n\ge 4$. Put $G_D=\det^{-1}(D)$ for a subgroup $D$ of the multiplicative group of the field. These groups range from $\mathrm{SL}_n(q)$ to $\mathrm{GL}_n(q)$.
+**[Minimal Faithful Permutation Degrees of Finite Linear Groups and Their Central Quotients](001-Minimal-Permutation-Degrees/paper.pdf)**
 
-Write $q-1=ab$ with $a$ the largest divisor supported on primes dividing $n$. Put $L(m)=\sum_{p\mid m}p^{v_p(m)}$ over prime divisors, with $L(1)=0$. Theorem 1 gives the proposed formula
+How small can a finite set be if a given group must act faithfully on it? For the general linear group in dimension six over the field of seven elements, the obvious action uses 117,648 points. Two smaller actions together use only 98,040. The draft studies when this saving occurs.
 
-$$
-\mu(G_D)=\frac{q^n-1}{q-1}\max\{1,L(a)\}+L(\gcd(|D|,b)).
-$$
+[Project overview](001-Minimal-Permutation-Degrees/README.md) · [LaTeX](001-Minimal-Permutation-Degrees/paper.tex) · [Discovery notes](001-Minimal-Permutation-Degrees/exploration.md) · [Checks](001-Minimal-Permutation-Degrees/verification.md)
 
-Theorem 6 treats arbitrary central quotients. Its proof separates the primes detected by geometric orbits from those visible to the determinant. Section 5 compares this degree with the minimum size of a permutation set whose module contains the natural representation as a composition factor.
+**Status · Research draft.** The arithmetic check agrees in 2,146 cases. The structural proof and priority of the results await independent review. ChatGPT contributed substantially to the proofs, writing and checks.
 
-## Reading and review
+## Reproduce the checks
 
-Start with Proposition 2 and the trace pairing in Lemma 5. The key question is whether a subgroup of index below $q^n$ must preserve a line or a hyperplane. Section 3 uses this reduction to compute orbit sizes.
-
-Compare [Borade and Takloo-Bighash, Conjectures 2.5 and 3.6](https://arxiv.org/pdf/2103.06346v3) and [Kantor, Theorem 1](https://darkwing.uoregon.edu/~kantor/PAPERS/smalldegreereps.pdf). The precise overlap with earlier subgroup results remains under review.
-
-## Build
-
-Run twice in this directory with pdfLaTeX and the Latin Modern fonts installed.
+From the repository root, with Python 3.9 or later, run
 
 ```sh
-pdflatex -halt-on-error paper.tex
-pdflatex -halt-on-error paper.tex
+python3 001-Minimal-Permutation-Degrees/verification/check.py
 ```
 
-The bibliography is embedded in the source. The BibTeX file is supplied for reuse.
-
-## Contributions
-
-The human contributor posed the original question, selected the groups and directed the exploration. ChatGPT developed substantial parts of the arguments and generalisations, drafted the manuscript and prepared the computational checks. Independent mathematical review is welcome.
+No external Python packages are required. Corrections are welcome via Issues. Please include the proposition, the step in question and any relevant reference or counterexample.
