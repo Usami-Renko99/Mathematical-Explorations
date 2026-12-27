@@ -1,0 +1,5 @@
+'LinearGroups.concurrent_or_coplanar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearGroups.no_pair_cover' depends on axioms: [propext, Quot.sound]
+'LinearGroups.geometric_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearGroups.sum_le_product' depends on axioms: [propext, Quot.sound]
+'LinearGroups.examples' does not depend on any axioms

@@ -1,0 +1,6 @@
+name = "linearGroups"
+version = "0.1.0"
+defaultTargets = ["LinearGroups"]
+
+[[lean_lib]]
+name = "LinearGroups"
